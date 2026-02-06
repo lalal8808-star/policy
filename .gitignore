@@ -1,0 +1,22 @@
+# Systems
+.DS_Store
+*.log
+
+# Environments
+venv/
+env/
+.env
+
+# Node
+node_modules/
+.next/
+dist/
+out/
+coverage/
+
+# Docker
+.docker/
+
+# IDE
+.vscode/
+.idea/
