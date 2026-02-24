@@ -15,7 +15,7 @@ class PolicyAnalysisEngine:
             raise ValueError("GOOGLE_API_KEY is not set.")
             
         self.llm = ChatGoogleGenerativeAI(
-            model="gemini-2.0-flash-lite",
+            model="gemini-1.5-flash",
             temperature=0.3, # Low temperature for analytical consistency
             google_api_key=GOOGLE_API_KEY
         )
