@@ -81,7 +81,8 @@ export default function PolicyAnalysis() {
             if (endDate) params.append("end_date", endDate);
             if (selectedDept && selectedDept !== "전체") params.append("dept", selectedDept);
 
-            const res = await fetch(`http://localhost:8000/policy/latest?${params.toString()}`);
+            const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+            const res = await fetch(`${apiUrl}/policy/latest?${params.toString()}`);
             const data = await res.json();
             if (data.items) {
                 setPolicies(data.items);
@@ -110,7 +111,8 @@ export default function PolicyAnalysis() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
         try {
-            const res = await fetch("http://localhost:8000/policy/analyze", {
+            const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+            const res = await fetch(`${apiUrl}/policy/analyze`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -144,7 +146,8 @@ export default function PolicyAnalysis() {
                 context += `\n[AI 분석 요약]\n${analysis.summary}\n`;
             }
 
-            const res = await fetch("http://localhost:8000/policy/ask", {
+            const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+            const res = await fetch(`${apiUrl}/policy/ask`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
